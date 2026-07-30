@@ -14,7 +14,6 @@ public class Post {
 	private ArrayList<Comment> comments;
 	
 	public Post () {}
-	
 
 	public Post(int id, String title, String content, String author, String date, String category, int likes,
 			ArrayList<Comment> comments) {
