@@ -1,6 +1,7 @@
 package community;
 
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class PostTest {
 	public static void main(String[] args) {
@@ -46,6 +47,65 @@ public class PostTest {
 //		System.out.println(um.getAgeAvg());
 //
 //		System.out.println(um.equals(um2));
+		
+		Scanner scanner = new Scanner(System.in);
+        IPostManager manager = PostManagerImpl.getPostManagerImpl();
+        
+        while (true) {
+            System.out.println("\n===== 게시판 메뉴 =====");
+            System.out.println("1. 글 등록  2. 글 조회  3. 글 삭제  0. 종료");
+            System.out.print("메뉴를 선택하세요: ");
+            
+            int menu = scanner.nextInt();
+            scanner.nextLine(); // 버퍼 비우기
+            
+            if (menu == 1) {
+                System.out.print("ID 입력: ");
+                int id = scanner.nextInt();
+                scanner.nextLine();
+                
+                System.out.print("제목 입력: ");
+                String title = scanner.nextLine();
+                
+                System.out.print("내용 입력: ");
+                String content = scanner.nextLine();
+                
+                // 직접 입력받은 값으로 Post 객체 생성해서 추가!
+                Post newPost = new Post(id, title, content, "작성자", "2024-03-20", "자유", 0, null);
+                manager.create(newPost);
+                System.out.println(">> 글이 성공적으로 등록되었습니다!");
+                
+            } else if (menu == 2) {
+                System.out.print("조회할 글 ID 입력: ");
+                int searchId = scanner.nextInt();
+                
+                Post post = manager.readById(searchId);
+                if (post != null) {
+                    System.out.println(">> [조회 결과] 제목: " + post.getTitle() + " | 내용: " + post.getContent());
+                } else {
+                    System.out.println(">> 해당 ID의 글이 없습니다.");
+                }
+                
+            } else if (menu == 3) {
+                System.out.print("삭제할 글 ID 입력: ");
+                int deleteId = scanner.nextInt();
+                
+                boolean isDeleted = manager.delete(deleteId);
+                if (isDeleted) {
+                    System.out.println(">> 성공적으로 삭제되었습니다.");
+                } else {
+                    System.out.println(">> 삭제할 글을 찾지 못했습니다.");
+                }
+                
+            } else if (menu == 0) {
+                System.out.println("프로그램을 종료합니다.");
+                break;
+            } else {
+                System.out.println("잘못된 번호입니다. 다시 입력해 주세요.");
+            }
+        }
+        
+        scanner.close();
 
 	}
 
