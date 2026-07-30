@@ -33,8 +33,8 @@ public class PostTest {
 		um.create(post2);
 		um.create(post3);
 		
-		System.out.println(um.readById(3));
-		
+		System.out.println(um.readById(1));
+
 //		// 예외가 발생할수 있는 메소드인 searchByName은 처리가 필요.
 //		try {
 //			System.out.println(Arrays.toString(um.searchByName("황")));

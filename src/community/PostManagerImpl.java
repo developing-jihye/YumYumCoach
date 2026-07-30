@@ -33,13 +33,25 @@ public class PostManagerImpl implements IPostManager {
 
 	@Override
 	public boolean update(Post post) {
-		// TODO Auto-generated method stub
+		for(int j = 0; j < postList.size(); j++) {
+			Post id = postList.get(j);
+			if(post.getId() == id.getId()) {
+				postList.set(j, post);
+				return true;
+			}
+		}
 		return false;
 	}
 
 	@Override
 	public boolean delete(int id) {
-		// TODO Auto-generated method stub
+		for(int k = 0; k < postList.size(); k++) {
+			Post post = postList.get(k);
+			if(post.getId() == id) {
+				postList.remove(k);
+				return true;
+			}
+		}
 		return false;
 	}
 
